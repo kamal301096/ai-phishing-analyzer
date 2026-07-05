@@ -1,0 +1,69 @@
+{
+  "report_metadata": {
+    "tool": "AI Phishing Analyzer v1.0",
+    "timestamp": "2026-07-05T13:27:12.235247+00:00",
+    "email_hash": "9a0933cc78b01981"
+  },
+  "email_summary": {
+    "from": "security@paypal-verification.com",
+    "to": "victim@example.com",
+    "subject": "URGENT: Your PayPal Account Has Been Suspended - Verify Immediately",
+    "date": "Sat, 04 Jul 2026 10:30:00 +0000"
+  },
+  "threat_indicators": [
+    {
+      "type": "sender_mismatch",
+      "description": "From domain (paypal-verification.com) does not match Return-Path domain (malicious-server.net)",
+      "severity": "HIGH",
+      "weight": 4
+    },
+    {
+      "type": "urgency_language",
+      "description": "Subject contains high-pressure urgency keywords: ['urgent', 'immediately', 'suspended', 'verify']",
+      "severity": "MEDIUM",
+      "weight": 3
+    },
+    {
+      "type": "ip_url",
+      "description": "URL contains direct malicious IP hosting instead of domain: http://192.168.50.25/paypal-verify/login.php",
+      "severity": "HIGH",
+      "weight": 4
+    },
+    {
+      "type": "body_urgency",
+      "description": "Body content exhibits target pressure phrases: ['within 24 hours', 'permanently closed', 'lose access', 'act immediately']",
+      "severity": "MEDIUM",
+      "weight": 2
+    }
+  ],
+  "risk_assessment": {
+    "total_score": 13,
+    "risk_level": "CRITICAL",
+    "indicator_count": 4
+  },
+  "extracted_urls": [
+    "http://192.168.50.25/paypal-verify/login.php",
+    "https://paypal.account-verify.malicious-site.com/secure"
+  ],
+
+    "ai_response": {
+      "threat_assessment": "This email is a high-confidence phishing attempt spoofing PayPal branding to steal account credentials via a fake login page. The sender infrastructure, mismatched headers, and malicious URLs all confirm malicious intent.",
+      "likely_attack_type": "Credential harvesting",
+      "confidence_level": "HIGH",
+      "recommended_response_actions": [
+        "Do not click either URL; block both the sender domain (paypal-verification.com) and return-path domain (malicious-server.net) at the mail gateway.",
+        "Report the email to PayPal's official abuse team (phishing@paypal.com) and to PhishTank/your threat intel provider.",
+        "Force an immediate password reset if a user interacted with the link."
+      ],
+      "danger_analysis": "The urgency language ('suspended,' '24 hours') is engineered to trigger panic and override careful inspection. The 192.168.50.25 address is a private IP range, indicating a local sandbox test fixture."
+    }
+  },
+  "cost_analysis": {
+    "manual_analysis_time_minutes": 15,
+    "automated_analysis_time_minutes": 2,
+    "time_saved_per_email_minutes": 13,
+    "daily_emails_typical_org": 500,
+    "daily_time_saved_hours": 108.3,
+    "annual_analyst_cost_saved_inr": "Approx 18-25 LPA equivalent in analyst time"
+  }
+}

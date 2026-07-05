@@ -1,0 +1,23 @@
+From: security@paypal-verification.com
+To: victim@example.com
+Subject: URGENT: Your PayPal Account Has Been Suspended - Verify Immediately
+Date: Fri, 04 Jul 2026 10:30:00 +0000
+Return-Path: <spammer@malicious-server.net>
+Reply-To: fake-support@paypal-verification.com
+Message-ID: <abc123@malicious-server.net>
+Received: from malicious-server.net (192.168.1.100) by mail.example.com
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+
+Dear Valued Customer,
+
+Your PayPal account has been temporarily suspended due to suspicious activity.
+You must verify your identity within 24 hours or your account will be permanently closed.
+
+Click here to verify: http://192.168.50.25/paypal-verify/login.php
+Alternative link: https://paypal.account-verify.malicious-site.com/secure
+
+If you do not act immediately, you will lose access to your funds.
+
+Thank you,
+PayPal Security Team
